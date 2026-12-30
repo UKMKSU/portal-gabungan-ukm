@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal dokumen pencatatan dan pelaporan pelayanan UKM Puskesmas Kepulauan Seribu Utara. Akses cepat format Notulen Kegiatan, KAK, RUK, dan RPK Tahunan.">
+  <meta name="theme-color" content="#1E3A5F">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Cpath d='M10 10h12M10 16h12M10 22h8' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Portal Dokumen UKM — Puskesmas Kepulauan Seribu Utara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hero-bg: #1e3a5f;
+      --hero-border: #172e4c;
+      --cobalt-800: #1b3455;
+      --cobalt-700: #1e3a5f;
+      --cobalt-600: #2b4c7e;
+      --cobalt-100: #e5ecf5;
+      --cobalt-50: #f2f5fa;
+
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-muted: #f4f1ec;
+      --border: #e6e1d9;
+      --border-strong: #d5cec2;
+
+      --text: #1f242d;
+      --text-secondary: #505663;
+      --text-muted: #6c727f;
+
+      --ring: rgba(30, 58, 95, 0.14);
+      --shadow-card: 0 1px 2px rgba(30, 27, 22, 0.04), 0 4px 12px -8px rgba(30, 27, 22, 0.08);
+      --shadow-card-hover: 0 2px 6px rgba(30, 27, 22, 0.06), 0 10px 22px -12px rgba(30, 27, 22, 0.12);
+
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --transition: 0.18s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background-color: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 36px 34px 44px;
+      border: 1px solid var(--hero-border);
+    }
+
+    .hero-eyebrow {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #c9d9ec;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      max-width: 680px;
+      text-wrap: balance;
+    }
+
+    .hero-desc {
+      margin: 12px 0 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #e6edf6;
+      max-width: 620px;
+    }
+
+    /* Search Section */
+    .search-section {
+      margin: -24px 20px 0;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-box-wrap:focus-within {
+      border-color: var(--cobalt-600);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--cobalt-600);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 50px;
+      padding: 0 56px 0 46px;
+      border: none;
+      border-radius: var(--radius-lg);
+      background: transparent;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 400;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
+    .search-actions {
+      position: absolute;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd-hint {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 7px;
+      line-height: 1.5;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .clear-btn {
+      display: none;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--cobalt-50);
+      color: var(--cobalt-700);
+      cursor: pointer;
+      place-items: center;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .clear-btn.visible {
+      display: grid;
+    }
+
+    .clear-btn:hover {
+      background: var(--cobalt-100);
+      color: var(--cobalt-800);
+    }
+
+    .clear-btn:focus-visible {
+      outline: 2px solid var(--cobalt-600);
+      outline-offset: 2px;
+    }
+
+    /* Results meta row */
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 2px 14px;
+      min-height: 24px;
+    }
+
+    .results-label {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .results-count {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cobalt-700);
+      background: var(--cobalt-100);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .reset-inline {
+      display: none;
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cobalt-600);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .reset-inline.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .reset-inline:hover {
+      background: var(--cobalt-100);
+      color: var(--cobalt-800);
+    }
+
+    .reset-inline:focus-visible {
+      outline: 2px solid var(--cobalt-600);
+      outline-offset: 2px;
+    }
+
+    /* Cards Grid */
+    main {
+      flex: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Per-card solid & pastel themes */
+    .doc-card[data-theme="blue"] {
+      --card-accent: #2563eb;
+      --card-accent-hover: #1d4ed8;
+      --card-soft: #eff6ff;
+      --card-soft-border: #dbeafe;
+      --card-badge-text: #1e40af;
+      --card-ring: rgba(37, 99, 235, 0.22);
+    }
+
+    .doc-card[data-theme="amber"] {
+      --card-accent: #d97706;
+      --card-accent-hover: #b45309;
+      --card-soft: #fffbeb;
+      --card-soft-border: #fde68a;
+      --card-badge-text: #92400e;
+      --card-ring: rgba(217, 119, 6, 0.22);
+    }
+
+    .doc-card[data-theme="purple"] {
+      --card-accent: #7c3aed;
+      --card-accent-hover: #6d28d9;
+      --card-soft: #f5f3ff;
+      --card-soft-border: #ddd6fe;
+      --card-badge-text: #5b21b6;
+      --card-ring: rgba(124, 58, 237, 0.22);
+    }
+
+    .doc-card[data-theme="coral"] {
+      --card-accent: #d94848;
+      --card-accent-hover: #b93838;
+      --card-soft: #fef2f2;
+      --card-soft-border: #fecaca;
+      --card-badge-text: #991b1b;
+      --card-ring: rgba(217, 72, 72, 0.22);
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .doc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--card-soft-border);
+    }
+
+    .doc-card:focus-within {
+      border-color: var(--card-accent);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .doc-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: var(--card-soft);
+      border: 1px solid var(--card-soft-border);
+      color: var(--card-accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .doc-card:hover .doc-icon {
+      background-color: var(--card-accent);
+      border-color: var(--card-accent);
+      color: #ffffff;
+    }
+
+    .doc-code {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--card-badge-text);
+      background-color: var(--card-soft);
+      border: 1px solid var(--card-soft-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .doc-title {
+      margin: 0 0 20px;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--card-accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .open-link svg {
+      transition: transform var(--transition);
+    }
+
+    .open-link:hover {
+      background-color: var(--card-accent-hover);
+    }
+
+    .open-link:hover svg {
+      transform: translateX(2px);
+    }
+
+    .open-link:active {
+      transform: scale(0.99);
+    }
+
+    .open-link:focus-visible {
+      outline: 3px solid var(--card-ring);
+      outline-offset: 2px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--cobalt-50);
+      border: 1px solid var(--cobalt-100);
+      color: var(--cobalt-600);
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+    }
+
+    .empty-state h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      max-width: 360px;
+    }
+
+    .empty-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--cobalt-50);
+      color: var(--cobalt-700);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .empty-reset:hover {
+      background: var(--cobalt-100);
+      border-color: var(--cobalt-600);
+    }
+
+    .empty-reset:focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Screen-reader only */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .hero {
+        padding: 28px 24px 38px;
+      }
+
+      .search-section {
+        margin: -22px 12px 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 16px 14px 28px;
+      }
+
+      .hero {
+        border-radius: 16px;
+        padding: 24px 20px 34px;
+      }
+
+      .hero h1 {
+        font-size: 20px;
+      }
+
+      .hero-desc {
+        font-size: 13.5px;
+      }
+
+      .search-section {
+        margin: -20px 8px 0;
+      }
+
+      .search-input {
+        height: 48px;
+        font-size: 14px;
+        padding-right: 48px;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+
+      .results-bar {
+        margin: 22px 2px 12px;
+      }
+
+      .doc-card {
+        padding: 18px;
+      }
+
+      .doc-title {
+        font-size: 15.5px;
+        margin-bottom: 16px;
+      }
+
+      .footer {
+        margin-top: 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .doc-card,
+      .doc-icon,
+      .open-link,
+      .open-link svg,
+      .search-box-wrap {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero" aria-labelledby="page-title">
+      <p class="hero-eyebrow">Pelayanan Upaya Kesehatan Masyarakat</p>
+      <h1 id="page-title">Kumpulan Kebutuhan Dokumen Pencatatan dan Pelaporan Pelayanan UKM Puskesmas Kepulauan Seribu Utara</h1>
+      <p class="hero-desc">Silahkan cari kebutuhan dokumen/ pencatatan/ pelaporan yang teman-teman inginkan, semoga bermanfaat :)</p>
+    </header>
+
+    <section class="search-section" aria-label="Pencarian dokumen">
+      <div class="search-box-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+        </span>
+        <label for="searchBox" class="sr-only">Cari format dokumen</label>
+        <input
+          type="search"
+          id="searchBox"
+          class="search-input"
+          placeholder="Cari format dokumen..."
+          autocomplete="off"
+          oninput="renderCards()"
+        >
+        <div class="search-actions">
+          <span class="kbd-hint" id="kbdHint" aria-hidden="true">/</span>
+          <button
+            type="button"
+            id="clearSearch"
+            class="clear-btn"
+            aria-label="Hapus pencarian"
+            onclick="resetSearch()"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"/>
+              <path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div class="results-bar">
+        <p class="results-label" id="resultsStatus" aria-live="polite">
+          Daftar Format Dokumen
+          <span class="results-count" id="resultsCount">4 / 4</span>
+        </p>
+        <button type="button" id="resetInline" class="reset-inline" onclick="resetSearch()">
+          Tampilkan semua
+        </button>
+      </div>
+
+      <section id="cardsGrid" class="grid" aria-label="Daftar generator dokumen"></section>
+    </main>
+
+    <footer class="footer">
+      Developed by - UKM Puskesmas Kepulauan Seribu Utara
+    </footer>
+  </div>
+
+  <script>
+    // Daftar tautan generator dokumen.
+    // Pilihan nilai theme: 'blue', 'amber', 'purple', 'coral'.
+    // Untuk menambah dokumen baru, cukup tambahkan objek baru ke dalam array LINKS.
+    const LINKS = [
+      {
+        code: 'Notulen',
+        theme: 'blue',
+        title: 'Format Notulen Kegiatan',
+        keywords: 'notulen kegiatan rapat hasil dokumentasi pelaporan',
+        url: 'https://ukmksu.github.io/notulen-kegiatan/',
+        icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/>'
+      },
+      {
+        code: 'KAK',
+        theme: 'amber',
+        title: 'Format Kerangka Acuan Kegiatan (KAK)',
+        keywords: 'kak kerangka acuan kegiatan tor perencanaan',
+        url: 'https://ukmksu.github.io/kerangka-acuan-kegiatan/',
+        icon: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1.5"/><path d="M9 12h6"/><path d="M9 16h4"/>'
+      },
+      {
+        code: 'RUK',
+        theme: 'purple',
+        title: 'Format Rencana Usulan Kegiatan (RUK)',
+        keywords: 'ruk rencana usulan kegiatan perencanaan program',
+        url: 'https://ukmksu.github.io/RUK-UKM-KSU/',
+        icon: '<path d="M3 3v18h18"/><path d="m7 15 4-4 4 3 5-6"/>'
+      },
+      {
+        code: 'RPK Tahunan',
+        theme: 'coral',
+        title: 'Format Rencana Pelaksanaan Kegiatan Tahunan (RPK Tahunan)',
+        keywords: 'rpk rencana pelaksanaan kegiatan tahunan jadwal perencanaan',
+        url: 'https://ukmksu.github.io/RPK-TAHUNAN-UKM-KSU/',
+        icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>'
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function resetSearch() {
+      const input = document.getElementById('searchBox');
+      input.value = '';
+      renderCards();
+      input.focus();
+    }
+
+    function renderCards() {
+      const input = document.getElementById('searchBox');
+      const rawQuery = input.value.trim();
+      const q = rawQuery.toLowerCase();
+
+      const clearBtn = document.getElementById('clearSearch');
+      const kbdHint = document.getElementById('kbdHint');
+      const resetInline = document.getElementById('resetInline');
+      const resultsCount = document.getElementById('resultsCount');
+
+      clearBtn.classList.toggle('visible', rawQuery.length > 0);
+      resetInline.classList.toggle('visible', rawQuery.length > 0);
+      if (kbdHint) {
+        kbdHint.style.display = rawQuery.length > 0 ? 'none' : '';
+      }
+
+      const filtered = LINKS.filter(item => {
+        if (!q) return true;
+        const haystack = `${item.title} ${item.code} ${item.keywords}`.toLowerCase();
+        return haystack.includes(q);
+      });
+
+      resultsCount.textContent = `${filtered.length} / ${LINKS.length}`;
+
+      const grid = document.getElementById('cardsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+                <path d="M8.5 11h5"/>
+              </svg>
+            </div>
+            <h2>Format dokumen tidak ditemukan</h2>
+            <p>Tidak ada format dokumen yang cocok dengan kata kunci <strong>&ldquo;${escapeHtml(rawQuery)}&rdquo;</strong>.</p>
+            <button type="button" class="empty-reset" onclick="resetSearch()">Tampilkan Semua Dokumen</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="doc-card" data-theme="${escapeHtml(item.theme || 'blue')}">
+          <div class="card-top">
+            <div class="doc-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                ${item.icon}
+              </svg>
+            </div>
+            <span class="doc-code">${escapeHtml(item.code)}</span>
+          </div>
+          <h2 class="doc-title">${escapeHtml(item.title)}</h2>
+          <a class="open-link" href="${escapeHtml(item.url)}">
+            <span>Buka Halaman</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+          </a>
+        </article>
+      `).join('');
+    }
+
+    // Pintasan keyboard: tekan "/" untuk fokus pencarian, "Esc" untuk menghapus.
+    document.addEventListener('keydown', function (event) {
+      const input = document.getElementById('searchBox');
+      if (event.key === '/' && document.activeElement !== input) {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea') {
+          event.preventDefault();
+          input.focus();
+        }
+      } else if (event.key === 'Escape' && document.activeElement === input && input.value) {
+        resetSearch();
+      }
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
